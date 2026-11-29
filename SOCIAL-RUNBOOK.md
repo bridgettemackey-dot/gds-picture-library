@@ -1465,3 +1465,15 @@ published three characters short. verify.py now checks 480 on heroes and on ever
 panel alt, and says so in the message.
 
 Nothing else was affected: a sweep of all 123 catalogued alts found that one only.
+
+## THE CONTAINER WAS RECLAIMED AGAIN — 29 NOVEMBER 2026
+
+The checkout and every installed package were gone when the week-61 Routine fired.
+Recovery was a clone and one `pip install`, and nothing was lost, because everything
+the run needed was in git. This is the second time (27 Sep 2026 was the first, and
+that one DID lose work). Keep it that way: the scratchpad holds only PNGs in flight.
+
+One consequence worth knowing: a background Bash call whose command ends in `&`
+returns instantly and the child is killed with the shell. On 25 Nov that produced an
+empty log and no artwork. Use `run_in_background` on the tool call and let the
+command run in that call's foreground.

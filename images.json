@@ -2460,6 +2460,86 @@
    "branded": "gds-share/girl-whale-activity/the-worn-down-pencils-20261129-bhm",
    "w": 1080,
    "h": 1964
+  },
+  {
+   "id": "the-tide-pool-at-low-water-20261130",
+   "slug": "regatta-activity",
+   "caption": "A rock pool at low water",
+   "file": "going-to-the-regatta-activity-the-tide-pool-at-low-water",
+   "alt": "A clear natural rock pool on a Bahamian shore at low water, seen from just above the rim. Through the shallow water the living things are easy to count: one orange starfish, two small black-and-yellow striped fish, a hermit crab in a spiralled shell, a spiny sea urchin in a crevice, green and rust-red weed round the edges and small shells on the pale sandy bottom. Seawater runs in over the rock from the blue sea beyond, where a low swell breaks. Nobody in the picture.",
+   "bands": [
+    "Ages 6–12",
+    "Grades 1–6",
+    "Observe and record"
+   ],
+   "book": "Going To The Regatta Coloring and Activity Book",
+   "group": "Going To The Regatta",
+   "asin": "B0HH8PVQZ9",
+   "amazon": "https://www.amazon.com/dp/B0HH8PVQZ9",
+   "clean": "gds/regatta-activity/the-tide-pool-at-low-water-20261130",
+   "branded": "gds-share/regatta-activity/the-tide-pool-at-low-water-20261130-bhm",
+   "w": 1080,
+   "h": 1964
+  },
+  {
+   "id": "beach-finds-to-sort-20261130",
+   "slug": "regatta-activity",
+   "caption": "Beach finds laid out to sort",
+   "file": "going-to-the-regatta-activity-beach-finds-to-sort",
+   "alt": "A morning's beach finds laid out in neat rows on a faded blue-and-white striped cloth on a wooden step, seen from above: a ridged scallop shell, a spiralled shell and a small pink-mouthed one; two pieces of pale bleached coral; a dried coral sea fan; three smooth sea-worn pebbles each with a pale band; a dark sea bean; a small dried starfish; and a little heap of pink-tinged sand. A brass magnifying glass and a yellow pencil lie at one edge in warm morning light.",
+   "bands": [
+    "Ages 6–12",
+    "Grades 1–6",
+    "Observe and record"
+   ],
+   "book": "Going To The Regatta Coloring and Activity Book",
+   "group": "Going To The Regatta",
+   "asin": "B0HH8PVQZ9",
+   "amazon": "https://www.amazon.com/dp/B0HH8PVQZ9",
+   "clean": "gds/regatta-activity/beach-finds-to-sort-20261130",
+   "branded": "gds-share/regatta-activity/beach-finds-to-sort-20261130-bhm",
+   "w": 1080,
+   "h": 1964
+  },
+  {
+   "id": "the-nature-bath-before-breakfast-20261202",
+   "slug": "regatta",
+   "caption": "The nature bath before breakfast",
+   "file": "going-to-the-regatta-the-nature-bath-before-breakfast",
+   "alt": "The nature bath on Long Island early in the morning: a clear natural pool held in pale limestone just back from the sea, with worn stone steps going down into it at one end and a folded blue-and-white towel on the rock beside them. The water is green-blue and clear to the bottom, its surface rippling gently. Beyond a low rocky lip the open sea runs turquoise to deep blue with a quiet swell breaking white. Sea grape and casuarinas around it, a house up on the point behind.",
+   "bands": [
+    "Ages 5–15",
+    "Family reader",
+    "Long Island"
+   ],
+   "book": "Going To The Regatta: Nicholas’ Long Island Family Adventure",
+   "group": "Going To The Regatta",
+   "asin": "B0HGKNTNDD",
+   "amazon": "https://www.amazon.com/dp/B0HGKNTNDD",
+   "clean": "gds/regatta/the-nature-bath-before-breakfast-20261202",
+   "branded": "gds-share/regatta/the-nature-bath-before-breakfast-20261202-bhm",
+   "w": 1080,
+   "h": 1964
+  },
+  {
+   "id": "chicken-souse-and-johnny-cake-20261202",
+   "slug": "regatta",
+   "caption": "Chicken souse and johnny cake",
+   "file": "going-to-the-regatta-chicken-souse-and-johnny-cake",
+   "alt": "A Bahamian breakfast on a shaded porch table: a white enamel pot of chicken souse, the broth clear and pale with pieces of chicken, sliced onion, carrot, potato and whole small yellow and red peppers, a ladle resting in it. Beside it a plate of thick golden johnny cake, one piece broken open to show the soft pale crumb, a dish of butter and a halved lime. Enamel bowls and spoons around it on a striped cloth. Beyond the porch rail the turquoise sea runs in with a low swell.",
+   "bands": [
+    "Ages 5–15",
+    "Family reader",
+    "Island food"
+   ],
+   "book": "Going To The Regatta: Nicholas’ Long Island Family Adventure",
+   "group": "Going To The Regatta",
+   "asin": "B0HGKNTNDD",
+   "amazon": "https://www.amazon.com/dp/B0HGKNTNDD",
+   "clean": "gds/regatta/chicken-souse-and-johnny-cake-20261202",
+   "branded": "gds-share/regatta/chicken-souse-and-johnny-cake-20261202-bhm",
+   "w": 1080,
+   "h": 1964
   }
  ],
  "retired": [
