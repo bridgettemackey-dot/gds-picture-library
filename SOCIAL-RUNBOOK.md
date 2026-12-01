@@ -1587,3 +1587,34 @@ What changed is the prompt and the routine:
   crop, for every slot. **LOOK AT THOSE BEFORE QUEUEING.** verify cannot tell that a
   sea has gone missing; only looking can. Checked for week 61 on 1 Dec: all six of
   the Tuesday and Wednesday pictures crop cleanly.
+
+
+## GLAT: GRADE 3 MATHS VOLUMES 1 AND 2 ARE APPROVED, FOR FACEBOOK VIDEO ONLY
+
+1 December 2026. Bridge: *"I want you to incorporate videos for the GLAT workbook
+series. These should only be posted to FB."* and, on scope: *"Only the grade 3 Math
+books are done. The videos we add to the roster will be based on this book, volumes
+1 & 2."*
+
+So the 2 November blanket hold is now narrowed, not removed:
+
+  APPROVED   G.L.A.T. Grade 3 Mathematics, Volumes 1 and 2 - as VIDEO, on FACEBOOK
+             ONLY, one a day, from the question bank in the brief.
+  STILL HELD Every other GLAT title, Grade 6 included, until she says it is done.
+             Nothing GLAT on Instagram or Pinterest at all.
+
+THIS IS A SEPARATE TRACK FROM THE SIX STORYBOOKS. Do not let the weekly Routine mix
+them: the GLAT videos are their own daily cadence on Facebook, they are NOT a
+seventh book in the pillar rotation, and they are NOT added to images.json or the
+picture library - different publisher, different audience, and the picture site is
+for the children's books.
+
+Facebook is now the channel that hits Buffer's free 10-per-channel ceiling first:
+4-6 book posts a week plus 7 videos. If it ever refuses, shorten the video run, not
+the books.
+
+Everything about the videos lives in the curriculum repo under
+`drafts/glat/marketing/`: the brief, `grade3-video-plan.md`, `brand.json` (colours
+sampled from the books' covers), `SOLUTIONS-CONTRACT.md` and `make_video.py`.
+Two things are still open there before the first video goes out - see that plan's
+section 7 - so nothing is queued yet.
