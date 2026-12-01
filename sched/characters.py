@@ -210,3 +210,67 @@ LOBSTER = (
  "- COLOUR: mottled brown, rust and olive with scattered pale cream SPOTS, and a pair of larger "
  "cream spots on the tail segments. Not bright red - that is a cooked lobster.\n")
 CHARACTERS['lobster'] = LOBSTER
+
+
+# ---------------------------------------------------------------------------
+# SETTING. Bridge, 1 December 2026:
+#
+#   "Note the setting for The Girl and The Whale is Hawaii. This is different
+#    from the Bahamian themed books. Both sets of images should be kept
+#    separate. Since both settings are island themed we can include water in
+#    some 75% of all images posted."
+#
+# An audit that day found SIX Girl and The Whale pictures carrying Bahamian
+# props - a queen conch in five of them, a "cay" in two - and only 30% of the
+# Hawaii pictures carrying any Hawaiian marker at all. The other 70% were
+# generic "island", which is a large part of why the whole library had started
+# to look like one place. The conch is a BAHAMIAN NATIONAL SYMBOL and has no
+# business in a story set in Hawaii.
+#
+# PASTE THE RIGHT ONE INTO EVERY PROMPT. Pick by book, not by what the picture
+# shows:
+#     girl-whale, girl-whale-activity          -> HAWAII
+#     regatta, regatta-activity, atb-*         -> BAHAMAS
+# ---------------------------------------------------------------------------
+
+HAWAII = (
+ "\n\nTHE SETTING IS HAWAII, NOT THE BAHAMAS, AND THE TWO MUST NOT BE MIXED:\n"
+ "- The land is VOLCANIC. Steep green ridged mountains and cliffs behind the shore, dark "
+ "basalt and lava rock at the water's edge, deep valleys, waterfalls in the distance. NOT "
+ "the low flat pale limestone of a Bahamian cay.\n"
+ "- The sand may be golden, dark grey or black volcanic; the water goes deep blue quickly "
+ "because the land shelves away steeply. NOT a mile of pale turquoise flats.\n"
+ "- Plants: plumeria, hibiscus, ti leaves, monstera, banana and taro, coconut palms, "
+ "ironwood. NOT sea grape and NOT casuarina scrub.\n"
+ "- Boats are OUTRIGGER CANOES. There is NO Bahamian sloop anywhere in this book.\n"
+ "- ABSOLUTELY NO QUEEN CONCH SHELL. The conch is a Bahamian national symbol and must "
+ "never appear in a Girl and The Whale picture - not on a desk, not on a shelf, not on the "
+ "sand, not as an ornament at the edge of the frame. Use a cowrie, a puka shell, a nautilus "
+ "or a piece of coral instead.\n"
+ "- No Junkanoo, no straw market, no pastel Bahamian harbour houses, no 'cay'.\n"
+ "- The word for the land here is ISLAND or SHORE, never 'cay'.")
+
+BAHAMAS = (
+ "\n\nTHE SETTING IS THE BAHAMAS, NOT HAWAII, AND THE TWO MUST NOT BE MIXED:\n"
+ "- The land is LOW AND FLAT. Pale limestone and ironshore, scrub and low green cays on the "
+ "horizon. NO volcanic mountains, NO cliffs of black lava, NO waterfalls, NO steep green "
+ "ridges behind the shore.\n"
+ "- The water is the giveaway: wide shallow flats running through near-white, jade and "
+ "turquoise before they reach deep blue.\n"
+ "- Plants: sea grape, casuarina, coconut palm, silver thatch, bougainvillea.\n"
+ "- Boats are BAHAMIAN SLOOPS (paste SLOOP) or small wooden dinghies. No outrigger canoes.\n"
+ "- The queen conch belongs here, and so do Junkanoo, straw work and pastel harbour houses.")
+
+SETTING = {
+    'girl-whale': HAWAII,
+    'girl-whale-activity': HAWAII,
+    'regatta': BAHAMAS,
+    'regatta-activity': BAHAMAS,
+    'atb-upper': BAHAMAS,
+    'atb-lower': BAHAMAS,
+}
+
+# WATER. Bridge, 1 Dec 2026: about 75% of posted images should show water.
+# Measured that day: 70% of the whole library, 78% across November. This is a
+# target to keep hitting, not a licence to put a sea behind every worktable -
+# an interior or a close-up without water is fine as the one in four.

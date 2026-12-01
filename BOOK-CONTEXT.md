@@ -59,6 +59,38 @@ legend · cosmic · comet · hallucinating · mesmerised · sacrifice
 
 ---
 
+## SETTING: THE GIRL AND THE WHALE IS HAWAII. EVERYTHING ELSE IS THE BAHAMAS.
+
+Bridge, 1 December 2026:
+
+> "Note the setting for The Girl and The Whale is Hawaii. This is different from
+> the Bahamian themed books. Both sets of images should be kept separate. Since
+> both settings are island themed we can include water in some 75% of all images
+> posted."
+
+She said this after noticing the library had started to look repetitive. The audit
+that followed found the cause: SIX Girl and The Whale pictures carried Bahamian
+props - a queen conch in five of them, a "cay" in two - and only 30% of the Hawaii
+pictures carried any Hawaiian marker at all. The other 70% were generic "island".
+The queen conch is a BAHAMIAN NATIONAL SYMBOL and must never appear in this book.
+
+Hawaii: volcanic ridged mountains, black basalt and lava at the shore, water going
+deep blue quickly, plumeria, hibiscus, ti, monstera, taro, OUTRIGGER CANOES.
+The Bahamas: low flat pale limestone and ironshore, wide turquoise flats, sea grape,
+casuarina, SLOOPS, conch, Junkanoo, straw work.
+
+The prompt blocks are `HAWAII` and `BAHAMAS` in `sched/characters.py`, selected by
+slug in `SETTING`; `sched/imagegen.py` pastes the right one automatically, and
+`sched/verify.py` refuses a Girl and The Whale picture whose alt carries a Bahamian
+prop. Do not rely on remembering this.
+
+WATER: about 75% of posted images should show water. Measured 1 Dec 2026 at 70%
+across the library and 78% across November, so this is a target to keep hitting
+rather than a change of direction. An interior or a close-up without water is fine
+as the one in four.
+
+---
+
 ## THE GIRL AND THE WHALE COLORING & ACTIVITY BOOK
 
 Ages 6–12, grades 1–6. 40 pages.

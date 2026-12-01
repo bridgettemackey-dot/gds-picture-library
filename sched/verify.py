@@ -26,6 +26,16 @@ m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 bad = 0
 
 
+
+def _paths_and_alts(s):
+    """(cloudinary path, alt) for every picture a slot actually publishes."""
+    if s.get('panels'):
+        return list(zip(s['panels'], s.get('alts') or []))
+    if s.get('pid'):
+        return [(s['pid'], s['alt'])]
+    return []
+
+
 def check_image(std_url, ig_url, label, problems):
     try:
         r = urllib.request.urlopen(std_url, timeout=90)
@@ -111,6 +121,20 @@ for s in m.S:
             problems.append("Anna's alt must say chocolate-brown skin (see sched/characters.py)")
         if 'black hair' not in a:
             problems.append("Anna's alt must say long black hair (see sched/characters.py)")
+
+    # SETTING SEPARATION. Bridge, 1 Dec 2026: The Girl and The Whale is set in
+    # HAWAII and must not be mixed with the Bahamian books. An audit that day
+    # found six of its pictures carrying Bahamian props, the queen conch in five
+    # of them - and the conch is a Bahamian national symbol. Memory did not hold
+    # this, so it lives here. See HAWAII/BAHAMAS in characters.py.
+    _BAH_PROPS = ('conch', 'casuarina', 'sea grape', 'seagrape', 'junkanoo',
+                  'straw market', 'ironshore', 'sloop', ' cay', ' cays')
+    for p_, a_ in _paths_and_alts(s):
+        if p_.split('/')[1] in ('girl-whale', 'girl-whale-activity'):
+            hits = sorted({w.strip() for w in _BAH_PROPS if w in a_.lower()})
+            if hits:
+                problems.append('%s is a HAWAII book but its alt has Bahamian props: %s'
+                                % (p_.rsplit('/', 1)[-1], ', '.join(hits)))
     print('%s %-42s %s' % (s['day'], shown, 'OK' if not problems else 'PROBLEMS: ' + '; '.join(problems)))
     bad += len(problems)
 

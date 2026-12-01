@@ -1477,3 +1477,50 @@ One consequence worth knowing: a background Bash call whose command ends in `&`
 returns instantly and the child is killed with the shell. On 25 Nov that produced an
 empty log and no artwork. Use `run_in_background` on the tool call and let the
 command run in that call's foreground.
+
+## BRIDGE: "DEGRADATION IN QUALITY" AND "A LOT OF REPETITION" — 1 DECEMBER 2026
+
+She was right on both counts, and both were measurable. What the audit found.
+
+**THE REPETITION WAS A COMPOSITION HABIT.** Across 127 catalogued images: a table,
+desk or worktable in 26%, coloured pencils or crayons in 24%, shells in 24%, a
+conch in 14%. Table still lifes went from 12% of August's pictures to 31% of
+October's. The driver shows in a second number: ANY PERSON IN FRAME fell 42% (Aug-Sep)
+to 37% (Oct) to 26% (Nov) to 15% over the last ten days.
+
+Those are the same fact. Avoiding the family's real children, the safest thing to
+draw became an empty place or an arrangement of objects on a table — and an empty
+table has no action, no focal point and no composition, so every one looks like the
+last. NOTHING EVER REQUIRED THAT. The rule covers the real children. Anna is a drawn
+character and has published throughout; so have crowds, crew, vendors and a fisherman.
+
+**THE SETTINGS HAD BLURRED, WHICH MADE IT WORSE.** See the SETTING section in
+BOOK-CONTEXT.md. The Girl and The Whale is Hawaii; six of its pictures carried
+Bahamian props and only 30% carried a Hawaiian marker. When the Hawaii book and the
+Bahamian books both render as generic turquoise island, the whole feed looks like one
+place. HAWAII and BAHAMAS blocks now exist in characters.py, imagegen.py pastes them
+by slug, and verify.py refuses the mix.
+
+**THE QUALITY LOSS WAS REAL AND STRUCTURAL.** Every picture from August to November
+was generated at 1024x1536 and delivered on a 1080-wide branded card. That is an
+UPSCALE, on all 127. The API accepts 2048x3072; `quality` was never passed at all.
+Compared at delivery size on a straw-market test, the 2048 source resolves individual
+strands in the weave where the 1024 source turns to mush — and straw, crepe fringe,
+line art and sand are what these books are made of. `quality: "high"` on its own is a
+marginal gain and should not be oversold; THE RESOLUTION IS THE ONE THAT MATTERS.
+Cost: about ten seconds more per picture. `sched/imagegen.py` now bakes in 2048x3072
+and quality high so no weekly script has to remember.
+Bridge's call, 1 Dec: NEW WORK ONLY. The existing 127 stay as they are.
+
+**WHAT TO ACTUALLY DO EACH WEEK.** Before generating, write down the shot for each
+picture and refuse to repeat one:
+  - AT MOST ONE table-top or objects-laid-out picture per week. One. Not two.
+  - Vary the camera deliberately: a close-up at arm's length, a wide landscape, a
+    low angle looking up, something seen through a doorway or window, an interior,
+    a figure in the middle distance with their back turned.
+  - Vary weather and hour. Nearly everything is bright mid-afternoon sun. Rain
+    coming across the water, early grey light, dusk, the hour after a squall.
+  - PUT SOMEBODY IN IT doing something, more often than not. Not the family's
+    children, ever. Anna, and unnamed Bahamian people, are what the books are about.
+  - About 75% should show water (Bridge, 1 Dec). It was 78% in November, so this is
+    a floor to hold, not a new direction.
