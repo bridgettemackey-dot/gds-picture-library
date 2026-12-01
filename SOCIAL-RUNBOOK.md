@@ -1618,3 +1618,26 @@ Everything about the videos lives in the curriculum repo under
 sampled from the books' covers), `SOLUTIONS-CONTRACT.md` and `make_video.py`.
 Two things are still open there before the first video goes out - see that plan's
 section 7 - so nothing is queued yet.
+
+
+## FACEBOOK IS NOW THE TIGHT CHANNEL — CHECK IT BEFORE QUEUEING A WEEK
+
+1 December 2026. The GLAT daily videos went live on Facebook, 7 a week, on top of
+the 4-6 storybook posts. Buffer's free plan allows 10 QUEUED per channel at a time.
+That is now the binding constraint and it will bite the weekly Routine.
+
+**Run `python3 buffer_queue.py` and read the facebook count BEFORE queueing.** If
+10 minus that count is smaller than the number of Facebook slots the week needs,
+the books win: the videos are queued a week ahead and can be removed and re-queued
+later, the books cannot. Delete the furthest-out GLAT video posts to make room,
+then put each question back in the pool with
+`python3 drafts/glat/marketing/schedule.py --unmark <ID>` in the curriculum repo,
+or it is lost from the rotation. Say in the report which were dropped.
+
+**The slots do not overlap, by design.** Books take 14:00 and 19:00 UTC; the videos
+take 23:00 (6pm Nassau) and only fall back to 19:00 or 14:00 if 23:00 is somehow
+taken. This was got wrong first time - the videos were queued a week ahead at 14:00,
+which is the Routine's own first slot, so six days would have had a book and a video
+landing on the same minute. The order in `slots.py` is now 23:00, 19:00, 14:00 and
+the reason is written above it. If a video ever turns up at 14:00 again, that is the
+bug returning.
