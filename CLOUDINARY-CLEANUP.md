@@ -20,6 +20,13 @@ Signed in to the account that owns cloud **`icezd9sn`**:
 
 You need both. The cloud name, `icezd9sn`, is already set and is not a secret.
 
+The account has one pair, the **Root** key created 27 Aug 2026. Root is the master
+credential — it can do anything, including deleting the whole library. For a one-off
+cleanup it is cleaner to press **Generate New API Key**, name it something like
+`cleanup`, use that pair below, and delete it once the run is done; then the Root
+secret never leaves the console. Either works — the script does not care which pair
+it gets.
+
 ## Step 2 — add them as environment variables
 
 The environment **GDS Readers and Activities SM Posting** has Network access set to
@@ -38,6 +45,11 @@ environment variables, which is what the settings page offers.
    | `CLOUDINARY_API_SECRET` | the Cloudinary **API Secret** |
 
 4. **Save changes.**
+
+Cloudinary also shows a single combined line,
+`CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@icezd9sn`. If that is easier, add
+one variable named `CLOUDINARY_URL` with the real key and secret substituted in and
+skip the two above — the script reads either form.
 
 Three things to know:
 
