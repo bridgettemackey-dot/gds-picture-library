@@ -78,6 +78,14 @@ def destroy(pid, kind='image'):
     """
     key = os.environ.get('CLOUDINARY_API_KEY')
     sec = os.environ.get('CLOUDINARY_API_SECRET')
+    if not (key and sec):
+        # Cloudinary's console hands out one combined string instead:
+        #   CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>
+        u = os.environ.get('CLOUDINARY_URL') or ''
+        if u.startswith('cloudinary://'):
+            parts = urllib.parse.urlparse(u)
+            key = key or (parts.username and urllib.parse.unquote(parts.username))
+            sec = sec or (parts.password and urllib.parse.unquote(parts.password))
     url = ('https://api.cloudinary.com/v1_1/%s/resources/%s/upload?public_ids[]=%s'
            % (CN, kind, urllib.parse.quote(pid, safe='')))
     token = base64.b64encode(('%s:%s' % (key or 'proxy', sec or 'proxy')).encode()).decode()
