@@ -21,6 +21,21 @@ from PIL import Image
 _RETIRED = set(json.load(io.open(os.path.join(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))), 'images.json'), encoding='utf-8'))['retired'])
 
+# The six Girl and The Whale pictures found on 1 Dec 2026 carrying Bahamian props.
+# Bridge: "no need to fix hawaii images, just keep a note moving forward." They are
+# left exactly as published. This list exists so a future run recognises them rather
+# than treating one as a fresh mistake - and so nobody edits an alt to get past the
+# check. Nothing is ever ADDED to this list: a new picture with this fault gets
+# regenerated, not excused.
+_HAWAII_LEGACY = {
+    'book-of-legends-on-the-reef-20261001',      # conch
+    'designing-the-finback-20261010',            # conch
+    'choosing-the-pages-20261104',               # conch
+    'create-your-own-island-legend-20261124',    # conch, cay
+    'the-whale-far-offshore-20261127',           # cay
+    'the-worn-down-pencils-20261129',            # conch
+}
+
 spec = importlib.util.spec_from_file_location('wk', sys.argv[1])
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 bad = 0
@@ -132,9 +147,25 @@ for s in m.S:
     for p_, a_ in _paths_and_alts(s):
         if p_.split('/')[1] in ('girl-whale', 'girl-whale-activity'):
             hits = sorted({w.strip() for w in _BAH_PROPS if w in a_.lower()})
-            if hits:
-                problems.append('%s is a HAWAII book but its alt has Bahamian props: %s'
-                                % (p_.rsplit('/', 1)[-1], ', '.join(hits)))
+            if not hits:
+                continue
+            iid = p_.rsplit('/', 1)[-1]
+            if iid in _HAWAII_LEGACY:
+                # Bridge, 1 Dec 2026: "no need to fix hawaii images, just keep a
+                # note moving forward." So these six are NOT corrected. They stay
+                # published and stay in the library. What they must not do is go
+                # out again in a NEW post, because that republishes the error.
+                problems.append(
+                    '%s is one of the six KNOWN pre-1-Dec Hawaii pictures carrying a '
+                    'Bahamian prop (%s). Bridge decided these are not to be corrected, '
+                    'so pick a different picture rather than reusing this one. DO NOT '
+                    'EDIT ITS ALT TO SILENCE THIS - the alt is accurate, the picture is '
+                    'the problem, and a wrong alt is worse than a wrong prop.'
+                    % (iid, ', '.join(hits)))
+            else:
+                problems.append('%s is a HAWAII book but its alt has Bahamian props: %s '
+                                '(paste HAWAII from characters.py and regenerate)'
+                                % (iid, ', '.join(hits)))
     print('%s %-42s %s' % (s['day'], shown, 'OK' if not problems else 'PROBLEMS: ' + '; '.join(problems)))
     bad += len(problems)
 

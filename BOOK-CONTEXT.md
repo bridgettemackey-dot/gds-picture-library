@@ -84,6 +84,24 @@ slug in `SETTING`; `sched/imagegen.py` pastes the right one automatically, and
 `sched/verify.py` refuses a Girl and The Whale picture whose alt carries a Bahamian
 prop. Do not rely on remembering this.
 
+THE SIX EXISTING ONES ARE NOT BEING FIXED. Bridge, 1 Dec 2026: "no need to fix
+hawaii images, just keep a note moving forward." They stay published and stay in
+the library exactly as they are:
+
+  book-of-legends-on-the-reef-20261001    conch
+  designing-the-finback-20261010          conch
+  choosing-the-pages-20261104             conch
+  create-your-own-island-legend-20261124  conch, cay
+  the-whale-far-offshore-20261127         cay
+  the-worn-down-pencils-20261129          conch
+
+This is a decision not to spend effort on them, NOT a decision that the prop is
+acceptable. Do not reuse one in a new post - that would republish the error - and
+do not edit an alt to get the check to pass: the alt is an accurate description of
+what the picture shows, and a wrong alt is worse than a wrong prop. The list lives
+in `verify.py` as `_HAWAII_LEGACY` and nothing is ever added to it; a NEW picture
+with this fault gets regenerated.
+
 WATER: about 75% of posted images should show water. Measured 1 Dec 2026 at 70%
 across the library and 78% across November, so this is a target to keep hitting
 rather than a change of direction. An interior or a close-up without water is fine
