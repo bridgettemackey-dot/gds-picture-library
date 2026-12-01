@@ -258,7 +258,16 @@ BAHAMAS = (
  "- The water is the giveaway: wide shallow flats running through near-white, jade and "
  "turquoise before they reach deep blue.\n"
  "- Plants: sea grape, casuarina, coconut palm, silver thatch, bougainvillea.\n"
- "- Boats are BAHAMIAN SLOOPS (paste SLOOP) or small wooden dinghies. No outrigger canoes.\n"
+ "- Boats are BAHAMIAN SLOOPS or small wooden dinghies. No outrigger canoes.\n"
+ "- ANY BOAT UNDER SAIL ANYWHERE IN THIS PICTURE CARRIES EXACTLY ONE SAIL. One. Including a "
+ "boat far out through a window, a boat on the horizon, a boat painted on something inside "
+ "the picture, a boat the picture is not even about. There is NO second sail forward of the "
+ "mast - no jib, no foresail, no headsail, no small triangle between the mast and the bow. "
+ "If you have drawn a sail forward of a mast, DELETE IT. For a boat that is actually the "
+ "SUBJECT of the picture, paste the full SLOOP block as well.\n"
+ "- NO MAP OF THE BAHAMAS, not even small on a wall or a page in the background. An invented "
+ "map puts islands in the wrong places and a child may read it. The only Bahamas map we use "
+ "is the real book page, gds/atb-upper/map-of-the-bahamas-20260915.\n"
  "- The queen conch belongs here, and so do Junkanoo, straw work and pastel harbour houses.")
 
 SETTING = {
@@ -274,3 +283,50 @@ SETTING = {
 # Measured that day: 70% of the whole library, 78% across November. This is a
 # target to keep hitting, not a licence to put a sea behind every worktable -
 # an interior or a close-up without water is fine as the one in four.
+
+
+# ---------------------------------------------------------------------------
+# DRAWN BAHAMIAN CHILDREN. Bridge, 1 December 2026, asked whether to put drawn
+# Bahamian children back into market and classroom scenes:
+#
+#   "yes to drawn Bahamian children in markets and classrooms"
+#
+# READ THE SCOPE AND DO NOT WIDEN IT. She named MARKETS and CLASSROOMS. She did
+# not say Junkanoo crowds, regatta grounds or anywhere else, and this block is
+# not a general licence to draw children. If a picture wants children somewhere
+# she has not named, ASK HER FIRST. (Distant crowd figures in already-published
+# pictures such as final-regatta-night-20261026 are what they are; that is not a
+# precedent for new work.)
+#
+# THIS CHANGES NOTHING ABOUT THE FAMILY. The standing rule is untouched and has
+# no exception: NO REAL CHILD OF BRIDGE'S FAMILY IS EVER DEPICTED, in any post,
+# on any platform, for any title. Zhané, Nicholas and the cousins are never
+# drawn, never photographed, never extracted from a book, never used as a
+# likeness or a reference. Going To The Regatta is illustrated with the family's
+# own photographs and NOTHING IS EVER EXTRACTED FROM IT. What this block permits
+# is the opposite kind of figure: an invented child who is nobody.
+#
+# Anna is a separate case with her own block - paste ANNA for her.
+# ---------------------------------------------------------------------------
+
+CHILDREN = (
+ "\n\nTHE CHILDREN IN THIS PICTURE ARE INVENTED BAHAMIAN CHILDREN:\n"
+ "- They are NOT portraits. They do not resemble any specific real child, and no face is "
+ "drawn from a photograph. They are ordinary, unremarkable, not posed for a camera.\n"
+ "- Bahamian children, with a RANGE of deep brown skin tones across the group - not all the "
+ "same shade - and black hair worn in the ways Bahamian children actually wear it: braids "
+ "with beads, cornrows, twists, puffs, a short fade, a neat side part.\n"
+ "- Ages five to twelve, and they should look it: shorter limbs, rounder faces, big heads "
+ "relative to their bodies. A head height of about one sixth to one seventh of the whole "
+ "child. They are CHILDREN, not small adults.\n"
+ "- IN A CLASSROOM: a plain school uniform - a collared shirt with a skirt or with shorts, "
+ "in a plain colour. NO crest, NO badge, NO school name, NO lettering of any kind; the "
+ "picture must not look like any one real school.\n"
+ "- IN A MARKET: everyday clothes, t-shirts, cotton dresses, sandals or bare feet.\n"
+ "- THEY ARE DOING SOMETHING, and that is the whole point of including them: reaching for "
+ "something, leaning over a table to see, carrying something awkward, counting on fingers, "
+ "arguing, showing another child a thing they have found. NOT lined up facing the viewer. "
+ "NOT standing still and smiling. Give the picture an action to be about.\n"
+ "- Faces may be turned away, in profile, or absorbed in what they are doing. Nobody poses.")
+
+CHARACTERS['children'] = CHILDREN

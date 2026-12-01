@@ -1524,3 +1524,41 @@ picture and refuse to repeat one:
     children, ever. Anna, and unnamed Bahamian people, are what the books are about.
   - About 75% should show water (Bridge, 1 Dec). It was 78% in November, so this is
     a floor to hold, not a new direction.
+
+## DRAWN BAHAMIAN CHILDREN ARE BACK — MARKETS AND CLASSROOMS — 1 DECEMBER 2026
+
+Bridge, asked whether to put drawn Bahamian children into market and classroom
+scenes: **"yes to drawn Bahamian children in markets and classrooms"**.
+
+Paste `CHILDREN` from characters.py. READ ITS SCOPE AND DO NOT WIDEN IT: she named
+MARKETS and CLASSROOMS. Junkanoo crowds, regatta grounds and everywhere else were
+offered in the same question and she did not take them, so they are NOT approved.
+Ask before drawing children anywhere she has not named.
+
+THE FAMILY RULE IS UNCHANGED AND HAS NO EXCEPTION. No real child of Bridge's family
+is ever depicted, anywhere, for any title. Nothing is ever extracted from Going To
+The Regatta. What is now permitted is the opposite: an invented child who is nobody,
+not a portrait, not drawn from a photograph.
+
+This is the biggest variety lever we have. An empty table has no action and no focal
+point; a child reaching across one for the crayon tin does. Use it.
+
+## TWO GAPS THE FIRST CHILDREN PROBES FOUND, BOTH NOW IN THE `BAHAMAS` BLOCK
+
+Both were found by generating two test pictures and LOOKING at them, which is the
+whole argument for doing that before a week goes out.
+
+**A JIB, FOR THE THIRD TIME.** The classroom probe put a sailing boat through the
+window with a mainsail and a jib. The rule in this runbook said "paste SLOOP for
+every boat in a REGATTA picture" — and this was an ATB Lower classroom, so the rule
+did not reach it. The scope was wrong, not the rule. The sail count now lives in the
+`BAHAMAS` block itself, which `imagegen.py` pastes into EVERY Bahamian picture: any
+boat under sail anywhere in frame carries exactly one sail, including one glimpsed
+through a window in a picture that is not about boats. Paste the full `SLOOP` block
+as well when a boat is the subject.
+
+**AN INVENTED MAP.** The same probe hung a Bahamas map on the classroom wall. No
+lettering, but the islands are invented, and a child in a classroom picture for a
+book that teaches Bahamian geography may well read it. `BAHAMAS` now forbids a map
+of The Bahamas anywhere in a picture, including small in the background. The only
+one we use is the real book page, `gds/atb-upper/map-of-the-bahamas-20260915`.
