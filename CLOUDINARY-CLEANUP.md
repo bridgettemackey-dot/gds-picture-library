@@ -91,7 +91,10 @@ undo, and the only copies of some of these are the originals in this container.
 Deleting an asset does not stop `res.cloudinary.com` serving its cached derived
 URLs (`<public_id>.png` and the Instagram crops). The purge only happens if
 `invalidate=true` rides along with the delete, which the script now sends. It is
-asynchronous — allow a few minutes before the 404s appear.
+asynchronous, and slower than Cloudinary's documentation suggests: on the 1 Dec 2026
+sweep of 95 paths, 72 had cleared after 50 minutes, 90 after two hours, and the last
+five took just under three. Nothing needs re-running while they drain — the assets
+are already gone from storage, which the Admin API confirms immediately.
 
 If a delete has already gone through without it, the only way back is to re-upload
 a placeholder to the same public_id with a signed upload and delete it again with
