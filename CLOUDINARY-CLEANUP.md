@@ -86,6 +86,17 @@ on it that is not currently referenced by a live image and not on the KEEP list 
 90 more than the conch set, 102 in all. Deletion is permanent; Cloudinary has no
 undo, and the only copies of some of these are the originals in this container.
 
+## The CDN caches separately
+
+Deleting an asset does not stop `res.cloudinary.com` serving its cached derived
+URLs (`<public_id>.png` and the Instagram crops). The purge only happens if
+`invalidate=true` rides along with the delete, which the script now sends. It is
+asynchronous — allow a few minutes before the 404s appear.
+
+If a delete has already gone through without it, the only way back is to re-upload
+a placeholder to the same public_id with a signed upload and delete it again with
+`invalidate=true`. That is what was done for the twelve conch paths on 1 Dec 2026.
+
 ## Rotating later
 
 If the key is ever rotated, change both variables on the same screen. Nothing in

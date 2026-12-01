@@ -86,7 +86,10 @@ def destroy(pid, kind='image'):
             parts = urllib.parse.urlparse(u)
             key = key or (parts.username and urllib.parse.unquote(parts.username))
             sec = sec or (parts.password and urllib.parse.unquote(parts.password))
-    url = ('https://api.cloudinary.com/v1_1/%s/resources/%s/upload?public_ids[]=%s'
+    # invalidate=true also purges the CDN. Without it the asset is gone from
+    # storage but res.cloudinary.com keeps serving its cached derived URLs.
+    url = ('https://api.cloudinary.com/v1_1/%s/resources/%s/upload'
+           '?invalidate=true&public_ids[]=%s'
            % (CN, kind, urllib.parse.quote(pid, safe='')))
     token = base64.b64encode(('%s:%s' % (key or 'proxy', sec or 'proxy')).encode()).decode()
     r = urllib.request.Request(url, method='DELETE',
