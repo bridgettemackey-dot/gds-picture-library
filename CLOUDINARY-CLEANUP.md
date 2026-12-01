@@ -9,60 +9,72 @@ links them — but anyone with the raw URL can still download a picture we withd
 `delete_conch.py` has been ready to do this since October. It has never run because
 it had no credentials.
 
-## Where the keys are
+## Step 1 — get the keys from Cloudinary
 
-Cloudinary console, signed in to the account that owns cloud **`icezd9sn`**:
+Signed in to the account that owns cloud **`icezd9sn`**:
 
 1. Go to **console.cloudinary.com**.
-2. The **API Key** and **API Secret** are on the dashboard / **Settings → API Keys**.
-   The secret is hidden until you reveal it.
-3. You need both. The cloud name is already known and is not a secret.
+2. Open **Settings → API Keys** (the key also sits on the dashboard).
+3. Copy the **API Key** and the **API Secret**. The secret is hidden until you
+   click to reveal it.
 
-## How to publish them to this session — two routes
+You need both. The cloud name, `icezd9sn`, is already set and is not a secret.
 
-**Route A, preferred: a network secret.** The script now talks to Cloudinary's
-Admin API, which authenticates with an ordinary `Authorization` header. This
-environment's HTTPS proxy can inject that header from a stored secret, so the key
-and secret are never written into an environment variable, never shown on a
-settings page, and never pasted into a chat.
+## Step 2 — add them as environment variables
 
-In the session's title bar, open the cloud environment menu, choose **Edit**, and
-under **Network secrets** (older builds call it **API credentials**) add one for
-host **`api.cloudinary.com`**, type **Basic**:
+The environment **GDS Readers and Activities SM Posting** has Network access set to
+**Full**, and with Full access there is no *Network secrets* section to put them in —
+that list only appears when access is limited to named hosts. So the route is
+environment variables, which is what the settings page offers.
 
-| field | value |
-|---|---|
-| Username | the Cloudinary **API Key** |
-| Password | the Cloudinary **API Secret** |
+1. Open the environment settings for **GDS Readers and Activities SM Posting**
+   (the environment menu on the session → **Edit**).
+2. Choose **Environment variables**.
+3. Add two, exactly these names:
 
-Claude can also raise that form directly, and will if asked.
+   | Name | Value |
+   |---|---|
+   | `CLOUDINARY_API_KEY` | the Cloudinary **API Key** |
+   | `CLOUDINARY_API_SECRET` | the Cloudinary **API Secret** |
 
-**Route B: environment variables.** Same Edit screen, Environment variables:
-`CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. The script uses them if present.
-This is simpler but weaker — values sit in plain text on the environment, visible
-to anyone who can open its settings or run a command in one of its sessions. Use
-Route A unless something forces otherwise.
+4. **Save changes.**
 
-Either way, a **new session** picks the credentials up; the one that was running
-when you added them will not.
+Three things to know:
 
-## Then
+- **A new session is needed.** Environment variables are read when a session's
+  container starts. The session that was running while you added them will not see
+  them. Start a fresh one and say "run the Cloudinary cleanup".
+- **They are stored in plain text.** Anyone who can open that environment's
+  settings, or run a command in any session on it, can read them. That is the
+  trade-off for this route. `BUFFER_API_KEY`, `OPENAI_API_KEY` and `META_PAGE_TOKEN`
+  already live there on the same terms.
+- **They can be removed afterwards.** The cleanup is a one-off. Once it has run,
+  delete both variables from the same screen; nothing else in the pipeline uses
+  them. (Uploads use the unsigned preset, which needs no key.)
+
+Never paste either value into the chat.
+
+## Step 3 — run it
 
 ```
-python3 delete_conch.py --dry-run     # lists what dies and what is kept
-python3 delete_conch.py --confirm     # deletes
+python3 delete_conch.py --dry-run                 # the 12 conch paths
+python3 delete_conch.py --confirm
+
+python3 delete_conch.py --all-retired --dry-run   # everything retired: 102 paths
+python3 delete_conch.py --all-retired --confirm
 ```
 
-`--dry-run` needs no credentials and is worth reading first: it prints every
-doomed path with its current HTTP status, every path being KEPT, and refuses to
-run at all if a keeper is missing from `images.json`. A 401 or 403 on the first
-delete stops the run and says no credentials arrived, rather than half-deleting.
+`--dry-run` needs no credentials and is worth reading first: it prints every doomed
+path with its current HTTP status, prints every path being KEPT, and refuses to run
+at all if a keeper is missing from `images.json`. A 401 or 403 on the first delete
+stops the whole run and says no credentials arrived, rather than half-deleting.
 
-The list in the script covers the conch versions. Before confirming, extend
-`DOOMED` to the rest of the retired set if the whole sweep is wanted — the full
-list of 95 is the `retired` array in `images.json`.
+`--all-retired` pulls the `retired` array out of `images.json` and adds every path
+on it that is not currently referenced by a live image and not on the KEEP list —
+90 more than the conch set, 102 in all. Deletion is permanent; Cloudinary has no
+undo, and the only copies of some of these are the originals in this container.
 
 ## Rotating later
 
-If the key is ever rotated, delete the stored secret in the same Edit screen and
-add the new one. Nothing in the repository holds a copy.
+If the key is ever rotated, change both variables on the same screen. Nothing in
+the repository holds a copy.

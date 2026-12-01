@@ -97,9 +97,27 @@ def served(pid):
 a = argparse.ArgumentParser()
 a.add_argument('--dry-run', action='store_true')
 a.add_argument('--confirm', action='store_true')
+a.add_argument('--all-retired', action='store_true',
+               help="also delete every path on images.json's `retired` list, not "
+                    "just the conch set")
 a = a.parse_args()
 if not (a.dry_run or a.confirm):
     sys.exit('pass --dry-run or --confirm')
+
+if a.all_retired:
+    here = os.path.dirname(os.path.abspath(__file__))
+    man = os.path.join(here, 'images.json')
+    d = json.load(open(man))
+    live = set()
+    for i in d['images']:
+        live.add(i['clean']); live.add(i['branded'])
+    added = 0
+    for x in d.get('retired', []):
+        path = x if isinstance(x, str) else x.get('path')
+        if not path or path in DOOMED or path in KEEP or path in live:
+            continue
+        DOOMED.append(path); added += 1
+    print('--all-retired: %d retired paths added (%d total)' % (added, len(DOOMED)))
 
 guard()
 print('\n%d assets to delete:' % len(DOOMED))
