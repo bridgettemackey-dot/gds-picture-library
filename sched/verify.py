@@ -51,6 +51,19 @@ def _paths_and_alts(s):
     return []
 
 
+# --save-ig DIR writes the picture Instagram will ACTUALLY show - the 4:5 crop,
+# not the 2:3 original - so a run can look at them before queueing. Added 1 Dec
+# 2026, after the 4:5 crop was found to have removed the open sea from
+# the-tide-pool-at-low-water-20261130 while its alt still described a breaking
+# swell. verify cannot judge that; only looking can. So verify saves the files
+# and the weekly routine says to open them.
+SAVE_IG = None
+for _i, _a in enumerate(sys.argv):
+    if _a == '--save-ig' and _i + 1 < len(sys.argv):
+        SAVE_IG = sys.argv[_i + 1]
+        os.makedirs(SAVE_IG, exist_ok=True)
+
+
 def check_image(std_url, ig_url, label, problems):
     try:
         r = urllib.request.urlopen(std_url, timeout=90)
@@ -61,7 +74,11 @@ def check_image(std_url, ig_url, label, problems):
     if not ig_url:
         return None
     try:
-        im = Image.open(io.BytesIO(urllib.request.urlopen(ig_url, timeout=90).read()))
+        _raw = urllib.request.urlopen(ig_url, timeout=90).read()
+        im = Image.open(io.BytesIO(_raw))
+        if SAVE_IG:
+            _n = ig_url.rsplit('/', 1)[-1].split('?')[0]
+            open(os.path.join(SAVE_IG, _n), 'wb').write(_raw)
         if im.mode != 'RGB':
             problems.append('%s IG mode %s' % (label, im.mode))
         ratio = im.size[0] / im.size[1]

@@ -39,6 +39,23 @@ FLAT = ("\n\nSTYLE: clean flat children's-picture-book illustration with simple 
         "clear colour. NOT photographic, NOT a photo-real still life, no camera "
         "depth-of-field blur.")
 
+# Bridge, 1 Dec 2026: "yes, compose for the 4:5 instagram crop."
+# We generate 2:3 because Pinterest wants a tall pin and Facebook takes anything,
+# but INSTAGRAM CROPS 2:3 TO 4:5 and throws away about a sixth of the height.
+# Tested that day on four catalogued pictures with both g_auto and g_center: the
+# gravity barely matters, and NEITHER saves a picture whose subject sits in the top
+# or bottom sixth. the-tide-pool-at-low-water-20261130 lost the open sea and its
+# breaking swell under both - so the Instagram version shows no sea at all while its
+# alt describes one. The fix is composition, not the transform, so it goes in the
+# prompt and is pasted into every picture.
+SAFE45 = ("\n\nCOMPOSE FOR A 4:5 CROP. This picture is 2:3, but it will also be shown "
+          "cropped to 4:5 - the middle four fifths of its height, with the TOP EIGHTH AND "
+          "BOTTOM EIGHTH CUT AWAY. Everything the picture is about must sit inside that "
+          "middle band: the subject, the horizon, any sea, and every countable thing. "
+          "Treat the top and bottom eighth as margin that may vanish - sky, foreground "
+          "rock, a table edge. Do NOT put the horizon, a face, or anything a caption "
+          "mentions in the top or bottom eighth.")
+
 
 def generate(slug, name, prompt, outdir='.', notext=True):
     """Generate one picture. Returns the path written, or None if it failed.
@@ -49,7 +66,7 @@ def generate(slug, name, prompt, outdir='.', notext=True):
     """
     if slug not in SETTING:
         raise KeyError('no setting block for slug %r - add one to characters.py' % slug)
-    full = prompt + (NOTEXT if notext else '') + SETTING[slug]
+    full = prompt + (NOTEXT if notext else '') + SAFE45 + SETTING[slug]
     path = os.path.join(outdir, name + '.png')
     try:
         req = urllib.request.Request(

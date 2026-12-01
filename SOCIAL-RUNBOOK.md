@@ -1562,3 +1562,28 @@ lettering, but the islands are invented, and a child in a classroom picture for 
 book that teaches Bahamian geography may well read it. `BAHAMAS` now forbids a map
 of The Bahamas anywhere in a picture, including small in the background. The only
 one we use is the real book page, `gds/atb-upper/map-of-the-bahamas-20260915`.
+
+## COMPOSE FOR THE 4:5 INSTAGRAM CROP — 1 DECEMBER 2026
+
+Bridge: **"yes, compose for the 4:5 instagram crop."**
+
+We generate 2:3, because Pinterest wants a tall pin and Facebook takes anything.
+Instagram crops that to 4:5 and throws away about a sixth of the height, and until
+now nobody looked at the result.
+
+TESTED BOTH GRAVITIES on four catalogued pictures, `g_auto` against `g_center`. The
+gravity barely matters and NEITHER saves a picture whose subject sits in the top or
+bottom sixth: `the-tide-pool-at-low-water-20261130` lost the open sea and its
+breaking swell under both, so the Instagram version shows no sea while its alt
+describes one. The transform is therefore UNCHANGED (`g_auto` stays — it is no
+worse, and it finds the subject in legacy pictures composed without this in mind).
+
+What changed is the prompt and the routine:
+
+- `SAFE45` in `imagegen.py`, pasted into every picture automatically: everything the
+  picture is about - subject, horizon, any sea, every countable thing - sits inside
+  the middle four fifths, and the top and bottom eighth are margin that may vanish.
+- `verify.py --save-ig DIR` writes the picture INSTAGRAM WILL ACTUALLY SHOW, the 4:5
+  crop, for every slot. **LOOK AT THOSE BEFORE QUEUEING.** verify cannot tell that a
+  sea has gone missing; only looking can. Checked for week 61 on 1 Dec: all six of
+  the Tuesday and Wednesday pictures crop cleanly.
