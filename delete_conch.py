@@ -13,7 +13,7 @@ unsigned upload preset cannot delete. Add them in the cloud environment settings
 Run:  python3 delete_conch.py --dry-run     (lists, deletes nothing)
       python3 delete_conch.py --confirm     (actually deletes)
 """
-import argparse, hashlib, json, os, sys, time, urllib.parse, urllib.request
+import argparse, base64, hashlib, json, os, sys, time, urllib.parse, urllib.request
 
 # Everything carrying an incorrect conch. v5 and the v5 collage are NOT here.
 DOOMED = [
@@ -56,14 +56,36 @@ def guard():
         sys.exit('REFUSING: the keeper %s is not in images.json' % missing)
     print('guard ok - nothing doomed is referenced by images.json')
 
-def destroy(pid):
-    key, sec = os.environ['CLOUDINARY_API_KEY'], os.environ['CLOUDINARY_API_SECRET']
-    ts = str(int(time.time()))
-    sig = hashlib.sha1(('public_id=%s&timestamp=%s%s' % (pid, ts, sec)).encode()).hexdigest()
-    body = urllib.parse.urlencode({'public_id': pid, 'timestamp': ts,
-                                   'api_key': key, 'signature': sig}).encode()
-    r = urllib.request.Request('https://api.cloudinary.com/v1_1/%s/image/destroy' % CN, data=body)
-    return json.loads(urllib.request.urlopen(r, timeout=60).read())
+def destroy(pid, kind='image'):
+    """Delete one asset.
+
+    TWO WAYS IN, and the difference matters for how the secret is stored.
+
+    The upload API's `destroy` endpoint is SIGNED: it wants a SHA1 of the public_id,
+    a timestamp and the API SECRET, sent in the body. Signing means the code must be
+    able to read the secret, so it has to sit in an environment variable in plain
+    text. That is how this script worked, and it is why it never ran.
+
+    The ADMIN API does the same job with ordinary HTTP Basic auth - api_key as the
+    username, api_secret as the password, in the Authorization header. A header can
+    be injected by this environment's HTTPS proxy from a stored network secret, so
+    the key and secret never land in an environment variable, never appear in a
+    settings page, and are never pasted into a chat. That is the route this now
+    takes, and the dummy Authorization below is deliberate: the proxy replaces it.
+
+    If CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET ARE set, they are used directly
+    and no proxy is needed - so this works either way.
+    """
+    key = os.environ.get('CLOUDINARY_API_KEY')
+    sec = os.environ.get('CLOUDINARY_API_SECRET')
+    url = ('https://api.cloudinary.com/v1_1/%s/resources/%s/upload?public_ids[]=%s'
+           % (CN, kind, urllib.parse.quote(pid, safe='')))
+    token = base64.b64encode(('%s:%s' % (key or 'proxy', sec or 'proxy')).encode()).decode()
+    r = urllib.request.Request(url, method='DELETE',
+                               headers={'Authorization': 'Basic ' + token})
+    d = json.loads(urllib.request.urlopen(r, timeout=60).read())
+    # Admin API answers {"deleted": {"<public_id>": "deleted"|"not_found"}}
+    return {'result': (d.get('deleted') or {}).get(pid, json.dumps(d)[:80])}
 
 def served(pid):
     u = 'https://res.cloudinary.com/%s/image/upload/%s.png' % (CN, pid)
@@ -90,16 +112,23 @@ for p in KEEP:
 if a.dry_run:
     print('\ndry run - nothing deleted'); sys.exit(0)
 
-for v in ('CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'):
-    if not os.environ.get(v):
-        sys.exit('\n%s is not set. Add it in the cloud environment settings, '
-                 'then re-run. Do not paste it into chat.' % v)
+# No env-var gate any more. The Admin API route authenticates with a header, which
+# this environment's HTTPS proxy injects from a stored network secret, so the key
+# and secret do not have to exist as environment variables at all. If they ARE set
+# they are used directly. Either way the first request tells us whether we have
+# credentials - a 401 means neither route is configured - so just try it.
 
 print()
 for p in DOOMED:
     try:
         print('  %-58s %s' % (p, destroy(p).get('result')))
     except Exception as e:
+        code = getattr(e, 'code', None)
+        if code in (401, 403):
+            sys.exit('\n  %s -> %s. No Cloudinary credentials reached the request.\n'
+                     '  Either a network secret for api.cloudinary.com is not stored yet,\n'
+                     '  or CLOUDINARY_API_KEY / CLOUDINARY_API_SECRET are unset.\n'
+                     '  Nothing was deleted.' % (p, code))
         print('  %-58s FAILED %s' % (p, str(e)[:120]))
 
 print('\nverifying:')
