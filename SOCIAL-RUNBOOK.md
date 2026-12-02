@@ -1437,6 +1437,11 @@ suspect): of four published Regatta pictures with boats in them, three are corre
 published. It was kept out of week 59's collage and `island-food-scramble-20261101`
 used in its place.
 
+**Bridge's decision, 2 Dec 2026: leave it.** It stays in the library and stays
+published, jib and all. Do not regenerate it, do not retire it, and do not raise it
+again. The rule still binds everything drawn from here on; this one picture is a
+closed exception, not a standing defect.
+
 ## COPY THE BRANDED PATH OUT OF images.json — IT IS NOT ALWAYS `-bhm`
 
 Recorded 2026-11-22, week 59.
