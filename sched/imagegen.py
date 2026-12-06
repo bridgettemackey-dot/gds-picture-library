@@ -21,13 +21,16 @@ WHY THIS EXISTS. Two faults that every weekly gen script repeated:
 Each picture is wrapped in its own try (rule 8): one refusal must not take the
 week's artwork with it.
 """
-import base64, json, os, time, traceback, urllib.request
+import base64, json, os, time, traceback, urllib.error, urllib.request
 
 from characters import SETTING
 
 MODEL = 'gpt-image-2.5-sunburst'          # 'flare' returns HTTP 500 on every attempt
 SIZE = '2048x3072'                        # NOT 1024x1536 - see note 1 above
 QUALITY = 'high'
+RETRIES = 5        # a 429 is a wait, not a refusal - unless it is OutOfCredit
+BACKOFF = 20       # seconds, doubling: 20, 40, 80, 160
+PACE = 10          # seconds between pictures in a batch
 
 NOTEXT = (" Absolutely no text, no letters, no words, no numbers, no signage, no labels, no "
           "inscriptions and no writing of any kind anywhere in the picture.")
@@ -57,6 +60,10 @@ SAFE45 = ("\n\nCOMPOSE FOR A 4:5 CROP. This picture is 2:3, but it will also be 
           "mentions in the top or bottom eighth.")
 
 
+class OutOfCredit(RuntimeError):
+    """The account is empty. Retrying cannot help, so the batch stops at once."""
+
+
 def generate(slug, name, prompt, outdir='.', notext=True):
     """Generate one picture. Returns the path written, or None if it failed.
 
@@ -68,30 +75,67 @@ def generate(slug, name, prompt, outdir='.', notext=True):
         raise KeyError('no setting block for slug %r - add one to characters.py' % slug)
     full = prompt + (NOTEXT if notext else '') + SAFE45 + SETTING[slug]
     path = os.path.join(outdir, name + '.png')
-    try:
-        req = urllib.request.Request(
-            'https://api.openai.com/v1/images/generations',
-            data=json.dumps({'model': MODEL, 'prompt': full, 'size': SIZE,
-                             'quality': QUALITY, 'n': 1}).encode(),
-            headers={'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY'],
-                     'Content-Type': 'application/json'})
-        t = time.time()
-        d = json.load(urllib.request.urlopen(req, timeout=900))
-        open(path, 'wb').write(base64.b64decode(d['data'][0]['b64_json']))
-        print('ok   %-46s %s  %.0fs' % (name, SIZE, time.time() - t), flush=True)
-        return path
-    except Exception:
-        print('FAIL ' + name, flush=True)
-        traceback.print_exc()
-        return None
+    # 6 Dec 2026: a whole batch of four came back HTTP 429 in seconds. The
+    # per-picture try did its job - nothing else was taken down - but nothing
+    # generated either, because there was no backoff anywhere. A 429 is a wait,
+    # not a refusal, so it is retried; a 400 (moderation) is a refusal and is not.
+    for attempt in range(1, RETRIES + 1):
+        try:
+            req = urllib.request.Request(
+                'https://api.openai.com/v1/images/generations',
+                data=json.dumps({'model': MODEL, 'prompt': full, 'size': SIZE,
+                                 'quality': QUALITY, 'n': 1}).encode(),
+                headers={'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY'],
+                         'Content-Type': 'application/json'})
+            t = time.time()
+            d = json.load(urllib.request.urlopen(req, timeout=900))
+            open(path, 'wb').write(base64.b64decode(d['data'][0]['b64_json']))
+            print('ok   %-46s %s  %.0fs%s' % (name, SIZE, time.time() - t,
+                  '  (attempt %d)' % attempt if attempt > 1 else ''), flush=True)
+            return path
+        except urllib.error.HTTPError as e:
+            # A 429 is usually throttling, but it is ALSO what an empty account
+            # returns. 6 Dec 2026: four pictures burned five minutes of backoff
+            # each against `credit_balance_exhausted`, which no amount of waiting
+            # fixes. Read the body, and stop the whole batch when it is money.
+            body = ''
+            try:
+                body = e.read().decode('utf-8', 'replace')
+            except Exception:
+                pass
+            if 'insufficient_quota' in body or 'credit_balance_exhausted' in body:
+                raise OutOfCredit(
+                    'the image API account has no credits left. Top it up at '
+                    'platform.openai.com/settings/organization/billing/ . '
+                    'Nothing was generated.')
+            if e.code in (429, 500, 502, 503, 504) and attempt < RETRIES:
+                wait = BACKOFF * (2 ** (attempt - 1))
+                print('     %-46s HTTP %s, waiting %ds (attempt %d of %d)'
+                      % (name, e.code, wait, attempt, RETRIES), flush=True)
+                time.sleep(wait)
+                continue
+            print('FAIL ' + name, flush=True)
+            traceback.print_exc()
+            return None
+        except Exception:
+            print('FAIL ' + name, flush=True)
+            traceback.print_exc()
+            return None
 
 
 def generate_all(jobs, outdir='.'):
-    """jobs: {'slug/name': prompt, ...}. Each in its own try."""
+    """jobs: {'slug/name': prompt, ...}. Each in its own try, paced apart."""
     done = []
-    for key, prompt in jobs.items():
+    for n, (key, prompt) in enumerate(jobs.items()):
+        if n:
+            time.sleep(PACE)   # do not fire a batch at the API all at once
         slug, name = key.split('/', 1)
-        p = generate(slug, name, prompt, outdir)
+        try:
+            p = generate(slug, name, prompt, outdir)
+        except OutOfCredit as e:
+            print('\nSTOPPING: %s' % e, flush=True)
+            print('generated %d of %d before stopping' % (len(done), len(jobs)), flush=True)
+            return done
         if p:
             done.append(p)
     print('done: %d of %d' % (len(done), len(jobs)))
