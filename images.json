@@ -2820,6 +2820,66 @@
       "alt": "A small uninhabited Bahamian cay seen across the shallows. Low grey limestone along the near side, a stand of wind-leaned casuarina pines and a few palmettos on top, and a long pale sand spit curving away from the far end. The water runs in bands from almost white over the sand bar through pale turquoise to deep blue, moving all the way in with a low swell and small waves breaking along the spit in a thin lace of foam.",
       "w": 1080,
       "h": 1964
+    },
+    {
+      "id": "the-postcard-home-20261215",
+      "slug": "regatta-activity",
+      "caption": "The postcard, waiting",
+      "file": "going-to-the-regatta-activity-the-postcard-home",
+      "bands": [
+        "Ages 6–12",
+        "Grades 1–6",
+        "Write and send"
+      ],
+      "book": "Going To The Regatta Coloring and Activity Book",
+      "group": "Going To The Regatta",
+      "asin": "B0HH8PVQZ9",
+      "amazon": "https://www.amazon.com/dp/B0HH8PVQZ9",
+      "clean": "gds/regatta-activity/the-postcard-home-20261215",
+      "branded": "gds-share/regatta-activity/the-postcard-home-20261215-bhm",
+      "alt": "A blank cream postcard lying on a weathered blue-painted wooden table outdoors, seen from above, with nothing printed or written on it. A sharpened yellow pencil lies beside it, a large pink-mouthed queen conch shell and two small shells to one side, a sprig of sea grape leaves and an enamel mug with a blue rim. Beyond the table, pale sand, a low green shore and clear turquoise water where a low swell moves over the shallows.",
+      "w": 1080,
+      "h": 1964
+    },
+    {
+      "id": "the-lighthouse-on-the-point-20261216",
+      "slug": "atb-upper",
+      "caption": "A lighthouse on the point",
+      "file": "all-things-bahamian-upper-the-lighthouse-on-the-point",
+      "bands": [
+        "Ages 9–12",
+        "Grades 4–6",
+        "Historic places and landmarks"
+      ],
+      "book": "All Things Bahamian: Upper Elementary",
+      "group": "All Things Bahamian",
+      "asin": "B0HC1PJ4DS",
+      "amazon": "https://www.amazon.com/dp/B0HC1PJ4DS",
+      "clean": "gds/atb-upper/the-lighthouse-on-the-point-20261216",
+      "branded": "gds-share/atb-upper/the-lighthouse-on-the-point-20261216-bhm",
+      "alt": "A tall white Bahamian lighthouse with a red band near the top and a glazed lantern room inside a railed gallery, standing on a low limestone point. A small whitewashed keeper's cottage with a red roof sits beside it behind a dry stone wall, with sea grape and a leaning coconut palm. Below the point the sea runs from clear turquoise over sand to deep blue, with a low swell rolling in and small waves breaking white along the rock.",
+      "w": 1080,
+      "h": 1964
+    },
+    {
+      "id": "the-words-to-know-desk-20261216",
+      "slug": "girl-whale",
+      "caption": "A desk and a blank page",
+      "file": "the-girl-and-the-whale-the-words-to-know-desk",
+      "bands": [
+        "Ages 6–12",
+        "Grades 1–6",
+        "Words to know"
+      ],
+      "book": "The Girl and The Whale",
+      "group": "The Girl and The Whale",
+      "asin": "B0HCB7V9C9",
+      "amazon": "https://www.amazon.com/dp/B0HCB7V9C9",
+      "clean": "gds/girl-whale/the-words-to-know-desk-20261216",
+      "branded": "gds-share/girl-whale/the-words-to-know-desk-20261216-bhm",
+      "alt": "A school desk seen from above with an exercise book open on it, both pages blank and faintly ruled with nothing written on them. A sharpened pencil and a pink eraser lie to one side, two closed exercise books in blue and green and a glass of water to the other, and a leafy plant stands at the edge of the desk. A wooden chair with a blue back is drawn up to it on a woven mat. Warm, even daylight indoors.",
+      "w": 1080,
+      "h": 1964
     }
   ],
   "retired": [
