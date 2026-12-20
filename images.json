@@ -3000,6 +3000,86 @@
       "alt": "An empty open-air stage on grass at a regatta ground in the early evening, with nobody there. A bare raised wooden platform under a plain white canopy, stage lights on a frame above it and a tall loudspeaker either side. Strings of small bulbs and rows of triangular bunting run between poles across the grass. Behind, the sun sits low over turquoise water that ripples and moves under a broken path of light.",
       "w": 1080,
       "h": 1964
+    },
+    {
+      "id": "cape-santa-maria-20261221",
+      "slug": "regatta-activity",
+      "caption": "Cape Santa Maria",
+      "file": "going-to-the-regatta-activity-cape-santa-maria",
+      "bands": [
+        "Ages 6–12",
+        "Grades 1–6",
+        "A stop on the route"
+      ],
+      "book": "Going To The Regatta Coloring and Activity Book",
+      "group": "Going To The Regatta",
+      "asin": "B0HH8PVQZ9",
+      "amazon": "https://www.amazon.com/dp/B0HH8PVQZ9",
+      "clean": "gds/regatta-activity/cape-santa-maria-20261221",
+      "branded": "gds-share/regatta-activity/cape-santa-maria-20261221-bhm",
+      "alt": "A long curving beach of fine pale sand running away into the distance, backed by low green sea grape and a line of leaning casuarina pines. The sea runs in clear bands from almost white over the sand through pale turquoise to deep blue further out, with a low swell rolling in and small waves tipping over and running up the sand in a lace of foam. Bright morning light, and nobody there.",
+      "w": 1080,
+      "h": 1964
+    },
+    {
+      "id": "simms-20261221",
+      "slug": "regatta-activity",
+      "caption": "Simms",
+      "file": "going-to-the-regatta-activity-simms",
+      "bands": [
+        "Ages 6–12",
+        "Grades 1–6",
+        "A stop on the route"
+      ],
+      "book": "Going To The Regatta Coloring and Activity Book",
+      "group": "Going To The Regatta",
+      "asin": "B0HH8PVQZ9",
+      "amazon": "https://www.amazon.com/dp/B0HH8PVQZ9",
+      "clean": "gds/regatta-activity/simms-20261221",
+      "branded": "gds-share/regatta-activity/simms-20261221-bhm",
+      "alt": "A small inland farm plot behind a dry stone wall, with nobody there. Banana plants with broad green leaves stand at one side, low bushes and neat rows of dark turned earth fill the middle, and a weathered wooden gate stands open in the wall. Hot pink bougainvillea flowers against the stone, with casuarina pines and low green scrub behind under a plain blue sky. No sea is in sight.",
+      "w": 1080,
+      "h": 1964
+    },
+    {
+      "id": "south-end-20261221",
+      "slug": "regatta-activity",
+      "caption": "South End",
+      "file": "going-to-the-regatta-activity-south-end",
+      "bands": [
+        "Ages 6–12",
+        "Grades 1–6",
+        "A stop on the route"
+      ],
+      "book": "Going To The Regatta Coloring and Activity Book",
+      "group": "Going To The Regatta",
+      "asin": "B0HH8PVQZ9",
+      "amazon": "https://www.amazon.com/dp/B0HH8PVQZ9",
+      "clean": "gds/regatta-activity/south-end-20261221",
+      "branded": "gds-share/regatta-activity/south-end-20261221-bhm",
+      "alt": "The end of a narrow tarmac road running out over low rocky ground to a rugged dark limestone shore, with nobody there. Salt-bitten scrub and sea grape grow low either side, bent by the wind. Beyond the rock the open ocean runs turquoise into deep blue, with a swell rolling through it, whitecaps across the surface and water bursting white against the ironshore. Two low wooded cays sit far off on the horizon.",
+      "w": 1080,
+      "h": 1964
+    },
+    {
+      "id": "the-reading-shelf-20261221",
+      "slug": "atb-lower",
+      "caption": "The reading shelf",
+      "file": "all-things-bahamian-lower-the-reading-shelf",
+      "bands": [
+        "Ages 5–9",
+        "Grades 1–3",
+        "Classroom and library"
+      ],
+      "book": "All Things Bahamian: Lower Elementary",
+      "group": "All Things Bahamian",
+      "asin": "B0HBNFLDQP",
+      "amazon": "https://www.amazon.com/dp/B0HBNFLDQP",
+      "clean": "gds/atb-lower/the-reading-shelf-20261221",
+      "branded": "gds-share/atb-lower/the-reading-shelf-20261221-bhm",
+      "alt": "A low wooden classroom bookshelf with nobody there, its two shelves filled with upright books in plain solid colours with blank spines. A woven basket of coloured pencils and crayons stands on top beside a potted plant, a rolled woven mat leans at one end, and a woven rug lies on the tiled floor. On the pale wall above hang a woven straw star and a framed print of a turquoise cottage with bougainvillea, a palm and the sea behind it.",
+      "w": 1080,
+      "h": 1964
     }
   ],
   "retired": [
