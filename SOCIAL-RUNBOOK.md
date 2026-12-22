@@ -1459,6 +1459,26 @@ advertise two different books. The first week-59 collage did exactly that;
 `straw-market-20260909` was swapped for `queens-staircase-20261010` and rebuilt. Look at
 the rendered collage, read the four caption bars, and make sure they agree.
 
+**AND SOME CARDS CARRY A PICTURE CAPTION WHERE THE BOOK TITLE BELONGS.** Recorded
+2026-12-22. Reading the bars on a week-67 collage caught three branded cards whose bar
+read the picture's own caption instead of the book — so a collage built from any of them
+advertised nothing. `inking-the-line-art-20261025` read "Inking the line art",
+`colour-tests-for-cosmic-20261025` read "Colour tests for Cosmic", and
+`the-crayon-tin-20261104` read "The crayon tin". **All three were re-branded on 22
+December** from their clean originals, with `--title` spelled exactly as images.json's
+`book` field: they are now `inking-the-line-art-20261025-bhm`,
+`colour-tests-for-cosmic-20261025-bhm` and `the-crayon-tin-20261104-v2-bhm`, the old
+paths are retired, and all three are GOOD to use as panels.
+
+THE `-bhm` SUFFIX IS NOT A PROXY FOR THIS. The crayon tin had the suffix and still showed
+a caption. The only way to know is to look: fetch the bottom strip of the branded asset at
+`c_crop,g_south,h_260,w_1080/c_scale,w_640/<branded path>` and read it.
+
+STILL CARRYING A CAPTION, not fixed: `junkanoo-costume-design-20261027-bhm` and
+`proud-to-be-bahamian-20261027-v2-bhm`. That does not matter for a HERO, which posts the
+clean path, but it does for a collage panel. `design-annas-dress-20261021` also has no
+`-bhm` suffix and has not been checked.
+
 ## THE ALT LIMIT IS 480, NOT 500 — post.py TRUNCATES BEFORE BUFFER SEES IT
 
 Recorded 2026-11-25, week 60.
