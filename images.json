@@ -1317,7 +1317,7 @@
       "amazon": "https://www.amazon.com/dp/B0HG8NKYV2",
       "alt": "A colouring page being inked at an illustrator's desk, seen from above: a sheet of cream paper carrying a clean black line drawing of a humpback whale breaching over water, outlines only and completely uncoloured, with a fine black pen laid across one corner, a pencil, an eraser and a jar of pens beside it, and the edge of a rougher pencil sketch of the same whale showing underneath.",
       "clean": "gds/girl-whale-activity/inking-the-line-art-20261025",
-      "branded": "gds-share/girl-whale-activity/inking-the-line-art-20261025",
+      "branded": "gds-share/girl-whale-activity/inking-the-line-art-20261025-bhm",
       "w": 1080,
       "h": 1964
     },
@@ -1337,7 +1337,7 @@
       "amazon": "https://www.amazon.com/dp/B0HG8NKYV2",
       "alt": "Colour tests on an illustrator's desk: a sheet of cream paper with two rows of painted swatches working through deep violet, indigo, lilac and blue-purple, beside a pencil sketch of a whale's long pectoral fin with three versions coloured in different purples to compare, one scattered with tiny stars, with a brush, a jar of water, a palette and coloured pencils around them.",
       "clean": "gds/girl-whale-activity/colour-tests-for-cosmic-20261025",
-      "branded": "gds-share/girl-whale-activity/colour-tests-for-cosmic-20261025",
+      "branded": "gds-share/girl-whale-activity/colour-tests-for-cosmic-20261025-bhm",
       "w": 1080,
       "h": 1964
     },
@@ -1757,7 +1757,7 @@
       ],
       "file": "all-things-bahamian-lower-crayon-tin",
       "clean": "gds/atb-lower/the-crayon-tin-20261104",
-      "branded": "gds-share/atb-lower/the-crayon-tin-20261104-bhm",
+      "branded": "gds-share/atb-lower/the-crayon-tin-20261104-v2-bhm",
       "w": 1080,
       "h": 1964
     },
@@ -3177,6 +3177,9 @@
     "gds/girl-whale/anna-on-the-glowing-fin-20261019",
     "gds/girl-whale/people-of-hawaii-looking-up-20261028",
     "gds/regatta-activity/island-food-scramble-20261101",
-    "gds/regatta-activity/regatta-i-spy-20261014"
+    "gds/regatta-activity/regatta-i-spy-20261014",
+    "gds-share/girl-whale-activity/inking-the-line-art-20261025",
+    "gds-share/girl-whale-activity/colour-tests-for-cosmic-20261025",
+    "gds-share/atb-lower/the-crayon-tin-20261104-bhm"
   ]
 }
