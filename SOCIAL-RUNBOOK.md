@@ -1666,3 +1666,64 @@ which is the Routine's own first slot, so six days would have had a book and a v
 landing on the same minute. The order in `slots.py` is now 23:00, 19:00, 14:00 and
 the reason is written above it. If a video ever turns up at 14:00 again, that is the
 bug returning.
+
+
+### 23 Dec 2026 — the caption-bar defect is a DATE BAND, not three assets
+
+Week 68 checked the bar on every asset it was about to use and found a fourth,
+then swept the whole Oct-Nov range rather than keep finding them one at a time.
+Thirty live assets, dated 18 October to 3 November, carry a PICTURE CAPTION on
+the band where the BOOK TITLE belongs. The three fixed on 22 December sit inside
+this same band and now read correctly.
+
+WHY IT HAPPENED. brand.py prints --title verbatim and uploads to
+gds-share/<slug>/<--name> verbatim. That run passed the picture's caption as
+--title, and left the -bhm off --name. Both symptoms, one careless run. Eleven
+of the thirty still have no -bhm in images.json because of it.
+
+-bhm IS STILL NOT A PROXY, IN EITHER DIRECTION. Some of the thirty have it
+(anna-on-the-glowing-fin-20261019-v2-bhm reads "Carried on the glowing fin");
+three assets WITHOUT it are correct (both ATB covers and the map). Read the bar.
+
+WHAT IS AND IS NOT AFFECTED. Scheduled posts are NOT affected: every wk*.py
+uses the CLEAN gds/ path for heroes and carousel panels, so no feed post has
+ever shown a wrong bar. What is affected is the branded file a reader downloads
+from pictures.gdsbahamas.com, and the PINTEREST COLLAGE, which collage.py
+builds from the branded copies - so a collage built from any of these thirty
+would show the wrong bar in its panels. Week 68's two collages were built only
+from assets whose bars were read first.
+
+TO CHECK ONE:
+  curl .../image/upload/c_crop,g_south,h_260,w_1080/c_scale,w_600/<branded path>
+
+STILL OUTSTANDING (30):
+  queen-conch-20261018
+  anna-on-the-glowing-fin-20261019
+  light-from-the-window-20261019
+  midnight-drive-20261020
+  rainbow-over-the-atlantic-20261020
+  island-lighthouse-20261021
+  design-annas-dress-20261021
+  decorate-the-c1-mainsail-20261022
+  plan-an-island-meal-20261022
+  island-settlement-harbour-20261023
+  classroom-display-wall-20261023
+  under-the-stars-20261024
+  stella-maris-at-dawn-20261025
+  final-regatta-night-20261026
+  green-leaf-coconut-20261026
+  proud-to-be-bahamian-20261027
+  junkanoo-costume-design-20261027
+  old-stone-fort-20261028
+  people-of-hawaii-looking-up-20261028
+  gran-gran-covers-for-anna-20261029
+  turning-into-stardust-20261029
+  section-opener-thumbnails-20261030
+  stella-maris-airport-20261030
+  draw-the-family-under-the-stars-20261031
+  family-connections-page-20261101
+  island-food-scramble-20261101
+  fruits-opener-basket-20261101
+  stone-monument-20261102
+  long-island-church-20261103
+  the-nature-bath-20261103

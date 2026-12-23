@@ -3080,6 +3080,66 @@
       "alt": "A low wooden classroom bookshelf with nobody there, its two shelves filled with upright books in plain solid colours with blank spines. A woven basket of coloured pencils and crayons stands on top beside a potted plant, a rolled woven mat leans at one end, and a woven rug lies on the tiled floor. On the pale wall above hang a woven straw star and a framed print of a turquoise cottage with bougainvillea, a palm and the sea behind it.",
       "w": 1080,
       "h": 1964
+    },
+    {
+      "id": "the-comet-strikes-cosmic-20261224",
+      "slug": "girl-whale",
+      "caption": "The comet strikes Cosmic",
+      "file": "the-girl-and-the-whale-the-comet-strikes-cosmic",
+      "bands": [
+        "Ages 6–12",
+        "Grades 1–6",
+        "The legend in the book"
+      ],
+      "book": "The Girl and The Whale",
+      "group": "The Girl and The Whale",
+      "asin": "B0HCB7V9C9",
+      "amazon": "https://www.amazon.com/dp/B0HCB7V9C9",
+      "clean": "gds/girl-whale/the-comet-strikes-cosmic-20261224",
+      "branded": "gds-share/girl-whale/the-comet-strikes-cosmic-20261224-bhm",
+      "alt": "The whale of the book’s legend rises from a dark night ocean and turns her body upward to meet a comet falling out of the stars. She is an enormous humpback, deep blue-black, and her long pectoral fins glow a cosmic purple scattered with starlight. The comet is a single brilliant white-gold head with a long streaming tail, low and close, laying a pale path of light across the moving water below. A quiet, awe-struck moment: nobody is there to see it.",
+      "w": 1080,
+      "h": 1964
+    },
+    {
+      "id": "the-explore-more-desk-20261226",
+      "slug": "atb-upper",
+      "caption": "The EXPLORE MORE desk",
+      "file": "all-things-bahamian-upper-the-explore-more-desk",
+      "bands": [
+        "Ages 9–12",
+        "Grades 4–6",
+        "Classroom and library"
+      ],
+      "book": "All Things Bahamian: Upper Elementary",
+      "group": "All Things Bahamian",
+      "asin": "B0HC1PJ4DS",
+      "amazon": "https://www.amazon.com/dp/B0HC1PJ4DS",
+      "clean": "gds/atb-upper/the-explore-more-desk-20261226",
+      "branded": "gds-share/atb-upper/the-explore-more-desk-20261226-bhm",
+      "alt": "A school desk seen from above in warm daylight, with nobody there. A colouring book lies open on the left at a line drawing of a pastel Bahamian house with a palm, sea grape and a queen conch shell, part of it already filled in with bright crayon and the rest still white. On the right a ruled exercise book lies open at a completely blank double page with a yellow pencil across it. Coloured pencils and a sharpener sit between them.",
+      "w": 1080,
+      "h": 1964
+    },
+    {
+      "id": "the-proof-pages-20261227",
+      "slug": "atb-lower",
+      "caption": "The proof pages",
+      "file": "all-things-bahamian-lower-the-proof-pages",
+      "bands": [
+        "Ages 5–9",
+        "Grades 1–3",
+        "Behind the scenes"
+      ],
+      "book": "All Things Bahamian: Lower Elementary",
+      "group": "All Things Bahamian",
+      "asin": "B0HBNFLDQP",
+      "amazon": "https://www.amazon.com/dp/B0HBNFLDQP",
+      "clean": "gds/atb-lower/the-proof-pages-20261227",
+      "branded": "gds-share/atb-lower/the-proof-pages-20261227-bhm",
+      "alt": "A publisher’s worktable seen from above under a brass lamp, with nobody there. Printed proof sheets are fanned across the worn pale wood, each carrying a single black line drawing with a wide clean margin — a queen conch shell, a pastel house with a shingled roof, a basket of fruit, a hibiscus. A sharpened red pencil lies across the top sheet with two red ticks in its margin, a bulldog clip holds one corner, and a white enamel mug stands at the edge.",
+      "w": 1080,
+      "h": 1964
     }
   ],
   "retired": [
