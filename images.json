@@ -3140,6 +3140,46 @@
       "alt": "A publisher’s worktable seen from above under a brass lamp, with nobody there. Printed proof sheets are fanned across the worn pale wood, each carrying a single black line drawing with a wide clean margin — a queen conch shell, a pastel house with a shingled roof, a basket of fruit, a hibiscus. A sharpened red pencil lies across the top sheet with two red ticks in its margin, a bulldog clip holds one corner, and a white enamel mug stands at the edge.",
       "w": 1080,
       "h": 1964
+    },
+    {
+      "id": "watching-from-the-shore-20261229",
+      "slug": "regatta",
+      "caption": "Watching from the shore",
+      "file": "going-to-the-regatta-watching-from-the-shore",
+      "bands": [
+        "Ages 5–15",
+        "Family reader",
+        "A homecoming"
+      ],
+      "book": "Going To The Regatta: Nicholas’ Long Island Family Adventure",
+      "group": "Going To The Regatta",
+      "asin": "B0HGKNTNDD",
+      "amazon": "https://www.amazon.com/dp/B0HGKNTNDD",
+      "clean": "gds/regatta/watching-from-the-shore-20261229",
+      "branded": "gds-share/regatta/watching-from-the-shore-20261229-bhm",
+      "alt": "A crowd of Bahamian adults watching a sloop race from the low limestone shore on a breezy afternoon, seen from behind. Fifteen or so people of a range of ages, several elderly, stand and sit in bright summer clothes and straw hats — one pointing out to the water, two leaning together talking, one on a folding chair. Three C1 racing sloops run before the wind beyond them, each with one mast and one sail, over turquoise shallows that deepen to blue. Bunting lifts overhead.",
+      "w": 1080,
+      "h": 1964
+    },
+    {
+      "id": "the-yellow-elder-20261230",
+      "slug": "atb-lower",
+      "caption": "The yellow elder",
+      "file": "all-things-bahamian-lower-the-yellow-elder",
+      "bands": [
+        "Ages 5–9",
+        "Grades 1–3",
+        "A Bahamian national symbol"
+      ],
+      "book": "All Things Bahamian: Lower Elementary",
+      "group": "All Things Bahamian",
+      "asin": "B0HBNFLDQP",
+      "amazon": "https://www.amazon.com/dp/B0HBNFLDQP",
+      "clean": "gds/atb-lower/the-yellow-elder-20261230",
+      "branded": "gds-share/atb-lower/the-yellow-elder-20261230-bhm",
+      "alt": "A yellow elder shrub in full bloom, filling the picture. Clusters of bright butter-yellow trumpet-shaped flowers hang among the leaves, each flaring to five rounded lobes with faint orange lines in the throat. The leaves are long and compound, many small pointed green leaflets in pairs along a central stem, and a few slim green seed pods hang among the flowers. Behind it a plain pale limestone wall in soft sunlight.",
+      "w": 1080,
+      "h": 1964
     }
   ],
   "retired": [

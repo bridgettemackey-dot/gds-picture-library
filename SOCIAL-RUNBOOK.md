@@ -1727,3 +1727,25 @@ STILL OUTSTANDING (30):
   stone-monument-20261102
   long-island-church-20261103
   the-nature-bath-20261103
+
+### 27 Dec 2026 — vendor-buildings-salt-pond-20261013c carries jibs and flat water
+
+Found while building week 69's Monday collage. At thumbnail size the picture is
+a market scene; zoomed, the three sailing boats on its horizon each carry TWO
+sails — a coloured mainsail AND a white jib forward of the mast — over water
+that is mirror-flat with perfect reflections. That breaks the one-sail rule in
+the BAHAMAS block and the movement rule both.
+
+It is LIVE and CATALOGUED, dated 13 October, and it is NOT one of the four open
+jibs already on the report list (classroom-display-wall-20261023-v2,
+choosing-the-pages-20261104, the-hoop-la-table-20261113, and the closed
+design-a-regatta-flag-20261014d). This is a new find, reported rather than
+quietly regenerated, because Bridge decides what happens to published assets.
+
+It was dropped from the collage and friday-soup-at-green-leaf-20261005b used
+instead. The other three sloop pictures in that week were each pulled at full
+size and zoomed: the-start-of-the-race-20261126, sloops-at-salt-pond-20260830
+and regatta-i-spy-20261014-v2 all carry exactly one sail per boat.
+
+THE LESSON IS THE GENERAL ONE: a collage thumbnail is not an inspection. Boats
+anywhere in a picture, however small and however far back, need a zoom.
