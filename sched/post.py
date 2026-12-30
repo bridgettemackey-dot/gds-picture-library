@@ -26,8 +26,31 @@ K = os.environ['BUFFER_API_KEY']; CN = os.environ['CLOUDINARY_CLOUD_NAME']
 FB, IG, PIN = '6a87c738ccaf649a67e82609', '6a8bbcd7ccaf649a6704f154', '6a8bbd26ccaf649a6704f202'
 
 STD = lambda p: "https://res.cloudinary.com/%s/image/upload/%s.png" % (CN, p)
-IGC = lambda p: "https://res.cloudinary.com/%s/image/upload/c_fill,ar_4:5,g_auto,w_1080,f_jpg,q_auto:good/%s.jpg" % (CN, p)
-IGP = lambda p: "https://res.cloudinary.com/%s/image/upload/c_pad,b_rgb:fffef8,w_1080,h_1350,f_jpg,q_85/%s.jpg" % (CN, p)
+# Bridge, 30 Dec 2026: q_auto:best, not q_auto:good. image-style-guide.md
+# section 2 flags the weaker setting, and check_queue.py greps for it.
+IGC = lambda p: "https://res.cloudinary.com/%s/image/upload/c_fill,ar_4:5,g_auto,w_1080,f_jpg,q_auto:best/%s.jpg" % (CN, p)
+
+# Pinterest, style guide section 2: w_1000 off a 2:3 master, best quality.
+PINP = lambda p: "https://res.cloudinary.com/%s/image/upload/w_1000,f_jpg,q_auto:best/%s.jpg" % (CN, p)
+
+# Pinterest book pins, style guide section 6a: the same pin with a "See inside"
+# band laid on in Cloudinary rather than written into the picture, so the words
+# stay sharp. <LINE> is URL-encoded; the em dash is %E2%80%94.
+PINB = lambda p, line: ("https://res.cloudinary.com/%s/image/upload/"
+    "b_rgb:FFFEF8,c_pad,w_1000,h_1500,g_north/"
+    "l_text:Arial_54_bold:%s,co_rgb:FFFFFF,b_rgb:10292E,bo_24px_solid_rgb:10292E/"
+    "fl_layer_apply,g_south,y_70/f_jpg,q_auto:best/%s.jpg" % (CN, line, p))
+
+# The four lines the guide allows, by book slug.
+SEE_INSIDE = {
+    'atb-upper':           'See%20inside%20%E2%80%94%20109%20pages%20to%20colour',
+    'atb-lower':           'See%20inside%20%E2%80%94%2083%20pages%20to%20colour',
+    'girl-whale-activity': 'See%20inside%20%E2%80%94%2040%20activity%20pages',
+    'regatta-activity':    'See%20inside%20%E2%80%94%2040%20activity%20pages',
+    'girl-whale':          'See%20inside%20the%20story',
+    'regatta':             'See%20inside%20the%20story',
+}
+IGP = lambda p: "https://res.cloudinary.com/%s/image/upload/c_pad,b_rgb:fffef8,w_1080,h_1350,f_jpg,q_auto:best/%s.jpg" % (CN, p)
 
 M = """mutation($input: CreatePostInput!){ createPost(input:$input){
   ... on PostActionSuccess { post { id status dueAt channelService } }
@@ -77,12 +100,23 @@ def run(slots):
             pad = s.get('pad_panels') or [False] * len(panels)
             fb_assets = [asset(STD(p), a) for p, a in zip(panels, alts)]
             ig_assets = [asset((IGP if q else IGC)(p), a) for p, q, a in zip(panels, pad, alts)]
-            pin_assets = [asset(STD(s['collage']), s['alt'])]
+            pin_assets = [asset(PINP(s['collage']), s['alt'])]
         else:
             ig_url = (IGP if s['pad'] else IGC)(s['pid'])
+            # Facebook keeps the UNTRANSFORMED master. Style guide section 1
+            # worries about tall masters, and check_queue.py tests the MASTER's
+            # aspect, not the URL - so sending a cropped copy would not clear the
+            # flag, it would only hide the master's real size from the check,
+            # which then falls back to the 1080px delivery and calls it small.
+            # The fix is a master that is already 4:5 or square. Keep it that way.
             fb_assets = [asset(STD(s['pid']), s['alt'])]
             ig_assets = [asset(ig_url, s['alt'])]
-            pin_assets = [asset(STD(s['pid']), s['alt'])]
+            # A slot sets see_inside=True when its picture IS the book - a cover,
+            # a real page, a title page or the book in hand. Those pins carry the
+            # band; the rest are plain. Style guide 6a asks for at least every
+            # other pin to be one of them.
+            pin_assets = [asset(PINB(s['pid'], SEE_INSIDE[s['pid'].split('/')[1]])
+                                if s.get('see_inside') else PINP(s['pid']), s['alt'])]
         for ch, due, text, assets, meta in (
             (FB,  '%sT%02d:00:00Z' % (d, b), s['fb'],  fb_assets,  {'facebook': {'type': 'post'}}),
             (IG,  '%sT%02d:20:00Z' % (d, b), s['ig'],  ig_assets,

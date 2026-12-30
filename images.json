@@ -9,7 +9,7 @@
       "asin": "B0HCB7V9C9",
       "amazon": "https://www.amazon.com/dp/B0HCB7V9C9",
       "caption": "The cover",
-      "alt": "The cover of The Girl and The Whale: a girl riding a purple starfield whale through the night sky above an island.",
+      "alt": "The cover of The Girl and The Whale. Anna, a girl of about thirteen with deep chocolate-brown skin and long black hair rides astride an enormous humpback whale whose body is a deep purple starfield scattered with stars, flying through the night sky above a moonlit island coast. She wears a floral sundress. The book's title runs across the top and the author's name sits near the foot.",
       "clean": "gds/girl-whale/cover-20260825",
       "branded": "gds-share/girl-whale/cover-20260825-bhm",
       "w": 1080,
@@ -49,7 +49,7 @@
       "asin": "B0HCB7V9C9",
       "amazon": "https://www.amazon.com/dp/B0HCB7V9C9",
       "caption": "Page 20, riding the whale",
-      "alt": "A girl sitting astride a glowing purple whale flying above a lit island at night.",
+      "alt": "Page 20 of The Girl and The Whale. Anna, a girl of about thirteen with deep chocolate-brown skin and long black hair sits astride a glowing purple starfield whale as it flies through a starry night sky above a green island, the lights of a town small below. She wears a floral sundress and looks up and ahead. The page number sits in the lower corner.",
       "clean": "gds/girl-whale/page20-riding-the-whale-20260826",
       "branded": "gds-share/girl-whale/page20-riding-the-whale-20260826-bhm",
       "w": 1080,
@@ -3180,6 +3180,46 @@
       "alt": "A yellow elder shrub in full bloom, filling the picture. Clusters of bright butter-yellow trumpet-shaped flowers hang among the leaves, each flaring to five rounded lobes with faint orange lines in the throat. The leaves are long and compound, many small pointed green leaflets in pairs along a central stem, and a few slim green seed pods hang among the flowers. Behind it a plain pale limestone wall in soft sunlight.",
       "w": 1080,
       "h": 1964
+    },
+    {
+      "id": "the-library-reading-corner-20261231",
+      "slug": "atb-lower",
+      "caption": "The library reading corner",
+      "file": "all-things-bahamian-lower-the-library-reading-corner",
+      "bands": [
+        "Ages 5–9",
+        "Grades 1–3",
+        "Classroom and library"
+      ],
+      "book": "All Things Bahamian: Lower Elementary",
+      "group": "All Things Bahamian",
+      "asin": "B0HBNFLDQP",
+      "amazon": "https://www.amazon.com/dp/B0HBNFLDQP",
+      "clean": "gds/atb-lower/the-library-reading-corner-20261231-v2",
+      "branded": "gds-share/atb-lower/the-library-reading-corner-20261231-v2-bhm",
+      "alt": "The children's corner of a small Bahamian public library on a quiet late afternoon, with nobody in the room. Low open shelves hold picture books face out in bright solid colours with blank covers. A round woven rug and four small painted chairs stand around a low table, and a tall louvred window throws long bars of warm light across the tiled floor. A ceiling fan turns above, a potted palm stands in one corner, and a framed print of a yellow hibiscus hangs on the end wall.",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "id": "the-straw-plaiter-20270103",
+      "slug": "atb-lower",
+      "caption": "The straw plaiter",
+      "file": "all-things-bahamian-lower-the-straw-plaiter",
+      "bands": [
+        "Ages 5–9",
+        "Grades 1–3",
+        "Bahamian craft"
+      ],
+      "book": "All Things Bahamian: Lower Elementary",
+      "group": "All Things Bahamian",
+      "asin": "B0HBNFLDQP",
+      "amazon": "https://www.amazon.com/dp/B0HBNFLDQP",
+      "clean": "gds/atb-lower/the-straw-plaiter-20270103-v2",
+      "branded": "gds-share/atb-lower/the-straw-plaiter-20270103-v2-bhm",
+      "alt": "A grandmother at her stall in a Bahamian straw market, mid-morning, working a long plait of pale straw through her hands. She wears a bright printed dress and a straw hat and looks down at the work with a half smile. The stall is hung with finished straw work — baskets, wide-brimmed hats, woven bags and mats — in shades from cream to honey brown, some banded with bright colour. Two children stand watching her hands, one up on tiptoe.",
+      "w": 1080,
+      "h": 1350
     }
   ],
   "retired": [
@@ -3280,6 +3320,10 @@
     "gds/regatta-activity/regatta-i-spy-20261014",
     "gds-share/girl-whale-activity/inking-the-line-art-20261025",
     "gds-share/girl-whale-activity/colour-tests-for-cosmic-20261025",
-    "gds-share/atb-lower/the-crayon-tin-20261104-bhm"
+    "gds-share/atb-lower/the-crayon-tin-20261104-bhm",
+    "gds/atb-lower/the-library-reading-corner-20261231",
+    "gds-share/atb-lower/the-library-reading-corner-20261231-bhm",
+    "gds/atb-lower/the-straw-plaiter-20270103",
+    "gds-share/atb-lower/the-straw-plaiter-20270103-bhm"
   ]
 }
