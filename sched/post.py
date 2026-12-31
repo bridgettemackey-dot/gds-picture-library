@@ -25,7 +25,12 @@ import json, os, urllib.request
 K = os.environ['BUFFER_API_KEY']; CN = os.environ['CLOUDINARY_CLOUD_NAME']
 FB, IG, PIN = '6a87c738ccaf649a67e82609', '6a8bbcd7ccaf649a6704f154', '6a8bbd26ccaf649a6704f202'
 
-STD = lambda p: "https://res.cloudinary.com/%s/image/upload/%s.png" % (CN, p)
+# Bridge, 31 Dec 2026: Facebook gets a full-size JPEG at q_auto:best, not the raw
+# PNG master. Since masters were upscaled 2x for the style guide, the raw PNG is
+# 6.7-7.6 MB a picture; the same picture as f_jpg,q_auto:best is 1.0-1.6 MB, at
+# the same pixel size. Cloudinary bandwidth was over the free 25 credits, almost
+# all of it full-size image downloads. No w_ here: the post keeps every pixel.
+STD = lambda p: "https://res.cloudinary.com/%s/image/upload/f_jpg,q_auto:best/%s.jpg" % (CN, p)
 # Bridge, 30 Dec 2026: q_auto:best, not q_auto:good. image-style-guide.md
 # section 2 flags the weaker setting, and check_queue.py greps for it.
 IGC = lambda p: "https://res.cloudinary.com/%s/image/upload/c_fill,ar_4:5,g_auto,w_1080,f_jpg,q_auto:best/%s.jpg" % (CN, p)

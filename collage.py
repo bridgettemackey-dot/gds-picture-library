@@ -30,7 +30,9 @@ GOLD = (167, 111, 22)
 
 def fetch(pid):
     cn = os.environ['CLOUDINARY_CLOUD_NAME']
-    url = "https://res.cloudinary.com/%s/image/upload/%s.png" % (cn, pid)
+    # Bridge, 31 Dec 2026: a panel is about 540 px wide, so fetch a 1080 px
+    # best-quality JPEG (still 2x the panel) instead of the multi-MB raw PNG.
+    url = "https://res.cloudinary.com/%s/image/upload/w_1080,f_jpg,q_auto:best/%s.jpg" % (cn, pid)
     with urllib.request.urlopen(url, timeout=90) as r:
         if r.status != 200:
             raise SystemExit("panel %s -> HTTP %s" % (pid, r.status))

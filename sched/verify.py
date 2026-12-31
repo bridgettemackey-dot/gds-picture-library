@@ -66,7 +66,8 @@ for _i, _a in enumerate(sys.argv):
 
 def check_image(std_url, ig_url, label, problems):
     try:
-        r = urllib.request.urlopen(std_url, timeout=90)
+        # HEAD: the check only needs the status and type, not the picture's bytes.
+        r = urllib.request.urlopen(urllib.request.Request(std_url, method='HEAD'), timeout=90)
         if r.status != 200 or not r.headers['content-type'].startswith('image/'):
             problems.append('%s std %s %s' % (label, r.status, r.headers['content-type']))
     except Exception as e:
